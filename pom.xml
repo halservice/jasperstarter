@@ -22,7 +22,7 @@ limitations under the License.
     <artifactId>jasperstarter</artifactId>
     <name>JasperStarter</name>
 
-    <version>3.8.1</version>
+    <version>3.8.2</version>
 
     <prerequisites>
         <maven>3.2.5</maven>

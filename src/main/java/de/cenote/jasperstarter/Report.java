@@ -343,6 +343,22 @@ public class Report {
                     jasperPrint = JasperFillManager.fillReport(jasperReport, parameters, con);
                     con.close();
                 }
+
+                // New JasperReports behavior: JasperPrint names may include a suffix "_<sha256-hash>".
+                if (jasperPrint != null) {
+                    String jpName = jasperPrint.getName();
+                    String jrName = (jasperReport != null ? jasperReport.getName() : null);
+                    if (jpName != null && jrName != null && !jpName.equals(jrName)) {
+                        java.util.regex.Pattern p = java.util.regex.Pattern.compile("(.+)_([0-9a-f]{64})$");
+                        java.util.regex.Matcher m = p.matcher(jpName);
+                        if (m.matches()) {
+                            jasperPrint.setName(m.group(1));
+                        } else {
+                            jasperPrint.setName(jrName);
+                        }
+                    }
+                }
+
                 // reset to default
                 Locale.setDefault(defaultLocale);
             } catch (SQLException ex) {
